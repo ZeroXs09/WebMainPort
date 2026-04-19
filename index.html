@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Adrian Tikta Aditya</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #080808;
+            --surface-color: #121212;
+            --text-color: #e0e0e0;
+            --main-color: #ccff00;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar-custom {
+            background-color: rgba(8, 8, 8, 0.85);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgb(255, 255, 255);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 700;
+        }
+
+        .navbar-brand span {
+            color: var(--main-color);
+        }
+
+        .nav-link {
+            color: #aaa !important;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+            padding-left: 24px !important;
+        }
+
+        .nav-link.active::before {
+            content: "▶";
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--main-color);
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--main-color) !important;
+        }
+
+        .text-neon {
+            color: var(--main-color);
+        }
+
+        .btn-neon {
+            background-color: var(--main-color);
+            color: var(--bg-color);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 8px;
+            border: 2px solid var(--main-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            background-color: transparent;
+            color: var(--main-color);
+            box-shadow: 0 0 15px rgba(204, 255, 0, 0.4);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-outline-neon {
+            background-color: transparent;
+            color: var(--main-color);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 8px;
+            border: 2px solid var(--main-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-neon:hover {
+            background-color: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .skill-item {
+            background-color: #0c0c0c;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--main-color);
+            transform: translateX(10px);
+        }
+
+        .skill-item i {
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .skill-item span {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .project-card {
+            background-color: var(--surface-color);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--main-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .typewriter {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 3px solid var(--main-color);
+            white-space: nowrap;
+            width: 0;
+            animation: typing 4s steps(25, end) forwards, blink 0.7s infinite;
+        }
+
+        .typewriter.no-cursor {
+            border-right: none;
+            animation: none;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: #ccff00;
+            }
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 24px;
+            margin-right: 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--main-color);
+        }
+
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 400;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 8rem;
+            font-stretch: expanded;
+        }
+
+        .section-title span {
+            color: var(--main-color);
+            text-shadow: 0 0 1px var(--main-color);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 992px) {
+            .nav-link {
+                padding-left: 10px !important;
+            }
+
+            .nav-link.active::before {
+                left: 10px;
+                font-size: 10px;
+            }
+
+            .profile-pic {
+                width: 550px;
+                object-fit: cover;
+                height: auto;
+                border-radius: 20px;
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+                transition: all 0.5s ease;
+            }
+
+            .profile-pic:hover {
+                filter: grayscale(0%) drop-shadow(0 0 30px rgba(204, 255, 0, 0.5));
+                transform: scale(1.02);
+            }
+        }
+
+        .project-divider {
+            height: 1px;
+            background: rgba(204, 255, 0, 0.2);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .project-divider::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: -1.5px;
+            width: 10px;
+            height: 4px;
+            background: #ccff00;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-tech {
+            font-family: monospace;
+            font-size: 10px;
+            padding: 4px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            background: transparent;
+            text-transform: uppercase;
+        }
+
+        .contact-card-custom {
+            border: 1px solid rgb(255, 255, 255) !important;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card-custom:hover {
+            transform: translateY(-10px);
+            border-color: #ccff00 !important;
+            box-shadow: 0 10px 30px rgba(204, 255, 0, 0.15);
+        }
+
+        .contact-card-custom:hover i {
+            transform: scale(1.1);
+            transition: 0.3s;
+        }
+
+        .contact-card-custom h5 {
+            font-family: monospace;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .info-item {
+            transition: 0.2s ease;
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+        }
+
+        .info-item i {
+            width: 32px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="#home" style="font-family: monospace; letter-spacing: 1px;">
+                Adrian.<span class="text-neon">Tikta</span>
+            </a>
+
+            <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars text-white fs-3"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-5">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="d-flex align-items-center" style="min-height: 100vh;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="d-flex gap-3 col-lg-7 flex-column">
+                    <h1 class="display-3 fw-bold mb-3 fade-up" style="font-family: 'Exo 2', sans-serif;">
+                        Hi, I'm <br>
+                        <span class="typewriter" id="typewriter-text">
+                            <span class="text-neon">Adrian</span> Tikta Aditya
+                        </span>
+                    </h1>
+                    <h3 class="fs-4 text-white mb-4 fade-up">Web <span class="text-neon"> Developer</span> Student.</h3>
+                    <p class="text-light fs-7 mb-5 fade-up" style="max-width: 600px;">
+                        Hello, i'am Adrian Tikta Aditya, a student at SMKN 4 Kota Tangerang. I have a deep interest in technology and problem-solving. I am accustomed to building interactive user interfaces and am focused on web development. I am always enthusiastic about learning new things to enhance my abilities and skills.
+                    </p>
+                    <div class="d-flex gap-3 fade-up">
+                        <a href="#contact" class="btn text-decoration-none btn-neon">Get in Touch</a>
+                        <a href="#projects" class="btn text-decoration-none btn-outline-neon">View Projects</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center mt-5 mt-lg-0 fade-up">
+                    <!-- Ganti dengan path gambar milikmu -->
+                    <img src="images/profile.jpeg" alt="Adrian"
+                        class="img-fluid rounded-circle border border-2"
+                        style="border-color: #fff !important; width: 350px; height: 350px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="fade-up" style="background-color: var(--surface-color);">
+        <div class="container">
+            <h2 class="section-title text-center">About <span>Me</span></h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center mb-5">
+                    <p class="fs-5 text-light">
+                        My name is <span class="text-neon fw-bold">Adrian Tikta Aditya</span>, a vocational high school student who enjoys turning ideas into interactive web experiences.
+                        I like experimenting with UI design, building responsive layouts, and learning new things along the way.
+                        For me, coding is not just about making things work, but also about creating something clean, efficient, and enjoyable to use.
+                        I’m always open to learning and improving, one project at a time.
+                    </p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="project-card p-4">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="info-item d-flex align-items-center gap-3 mb-4">
+                                    <i class="fas fa-user text-neon fa-fw fs-4"></i>
+                                    <div>
+                                        <h6 class="text-secondary mb-0">Full Name</h6>
+                                        <p class="text-white mb-0 fw-semibold">Adrian Tikta Aditya</p>
+                                    </div>
+                                </div>
+                                <div class="info-item d-flex align-items-center gap-3 mb-4">
+                                    <i class="fas fa-graduation-cap text-neon fa-fw fs-4"></i>
+                                    <div>
+                                        <h6 class="text-secondary mb-0">Status</h6>
+                                        <p class="text-white mb-0 fw-semibold">Student at SMKN 4 Kota Tangerang</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item d-flex align-items-center gap-3 mb-4">
+                                    <i class="fas fa-phone-alt text-neon fa-fw fs-4"></i>
+                                    <div>
+                                        <h6 class="text-secondary mb-0">Phone / WhatsApp</h6>
+                                        <p class="text-white mb-0 fw-semibold">+62 812-8402-8135</p>
+                                    </div>
+                                </div>
+                                <div class="info-item d-flex align-items-center gap-3 mb-4">
+                                    <i class="fas fa-map-marker-alt text-neon fa-fw fs-4"></i>
+                                    <div>
+                                        <h6 class="text-secondary mb-0">Location</h6>
+                                        <p class="text-white mb-0 fw-semibold">Tangerang, Indonesia</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-2 text-center text-secondary small">
+                            <i class="fas fa-code me-1 text-neon"></i> Open for collaboration & new opportunities
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="fade-up" style="background-color: var(--bg-color);">
+        <div class="container">
+            <h2 class="section-title text-center">My <span>Experience</span></h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="project-card p-4 mb-4" style="border-left: 4px solid var(--main-color);">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap">
+                            <h5 class="text-neon" style="font-size: 1.4rem;">Leader of the Inauguration of PMR Members</h5>
+                            <span class="badge text-bg-dark border border-secondary p-2">SMPN 9 Tangerang</span>
+                        </div>
+                        <p class="text-white fw-bold m-0 mt-2">PMR Unit of SMPN 9 Tangerang</p>
+                        <p class="text-light small mt-3">
+                            Fully responsible for coordinating the committee, preparing the activity schedule, and ensuring the new member induction event runs successfully. This experience shaped my leadership character and coordination skills within a team.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="fade-up" style="background-color: var(--surface-color);">
+        <div class="container">
+            <h2 class="section-title text-center">Skills & <span>Frameworks</span></h2>
+            <div class="row g-4 justify-content-center mt-4">
+                <div class="col-md-5">
+                    <div class="project-card p-4 h-100">
+                        <h4 class="text-white mb-4" style="font-family: serif;">Skills</h4>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="skill-item"><i class="fa-brands fa-php text-white"></i><span>PHP</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-js text-warning"></i><span>JavaScript</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-html5 text-danger"></i><span>HTML</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-css3-alt text-primary"></i><span>CSS</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-database text-info"></i><span>MySQL</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-figma" style="color: #F24E1E;"></i><span>Figma</span></div>
+                            <div class="skill-item"><i class="fa-solid fa-palette" style="color: #00C4CC;"></i><span>Canva</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="project-card p-4 h-100">
+                        <h4 class="text-white mb-4" style="font-family: serif;">Frameworks</h4>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="skill-item"><i class="fa-brands fa-react text-info"></i><span>React</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-laravel text-danger"></i><span>Laravel</span></div>
+                            <div class="skill-item"><i class="fa-brands fa-bootstrap" style="color:#7952b3;"></i><span>Bootstrap</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title text-center">Latest <span>Projects</span></h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card h-100">
+                        <img src="images/shooting.jpeg" alt="Project 1" class="project-img">
+                        <div class="p-4">
+                            <h4 class="text-neon mb-2">Shooting Range Game</h4>
+                            <p class="text-light fs-6 mb-4">A game where players have to shoot targets that appear on the screen quickly.</p>
+                            <div class="project-divider"></div>
+                            <div class="project-tags">
+                                <span class="badge-tech">C#</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card h-100">
+                        <img src="images/TokoKomputer.jpeg" alt="Project 2" class="project-img">
+                        <div class="p-4">
+                            <h4 class="text-neon mb-2">Computer Shop</h4>
+                            <p class="text-light fs-6 mb-4">Simple online computer store with basic features</p>
+                            <div class="project-divider"></div>
+                            <div class="project-tags">
+                                <span class="badge-tech">PHP</span>
+                                <span class="badge-tech">Laravel</span>
+                                <span class="badge-tech">MySQL</span>
+                                <span class="badge-tech">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card h-100">
+                        <img src="images/cv.png" alt="Project 3" class="project-img">
+                        <div class="p-4">
+                            <h4 class="text-neon mb-2">CV</h4>
+                            <p class="text-light fs-6 mb-4">Designing a curriculum vitae using canva as a design tool.</p>
+                            <div class="project-divider"></div>
+                            <div class="project-tags">
+                                <span class="badge-tech">Canva</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="fade-up" style="background-color: var(--surface-color); padding: 80px 0;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="project-card p-4 p-md-5 text-center">
+                        <h2 class="display-4 fw-bold mb-3" style="font-family: 'Exo 2', sans-serif;">GET IN <span class="text-neon">TOUCH</span></h2>
+                        <p class="text-light mx-auto mb-5" style="max-width: 550px; font-size: 1rem;">
+                            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                        </p>
+                        <div class="row g-3 mb-5">
+                            <div class="col-md-4">
+                                <div class="contact-item contact-card-custom p-4 rounded-3 h-100" style="background: #0a0a0a;">
+                                    <div class="mb-3"><i class="fa-brands fa-github fa-3x" style="color: #ffffff;"></i></div>
+                                    <h5 class="text-white fw-bold mb-2">GITHUB</h5>
+                                    <a href="https://github.com/ZeroXs09" target="_blank" class="text-neon text-decoration-none small">View Profile →</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="contact-item contact-card-custom p-4 rounded-3 h-100" style="background: #0a0a0a;">
+                                    <div class="mb-3"><i class="fa-brands fa-linkedin fa-3x" style="color: #105bc4;"></i></div>
+                                    <h5 class="text-white fw-bold mb-2">LINKEDIN</h5>
+                                    <a href="https://linkedin.com/in/adrian-tikta-aditya" target="_blank" class="text-neon text-decoration-none small">View Profile →</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="contact-item contact-card-custom p-4 rounded-3 h-100" style="background: #0a0a0a;">
+                                    <div class="mb-3"><i class="fa-brands fa-whatsapp fa-3x" style="color: #13e213;"></i></div>
+                                    <h5 class="text-white fw-bold mb-2">WHATSAPP</h5>
+                                    <a href="https://wa.me/6281284028135" target="_blank" class="text-neon text-decoration-none small">Connect with me →</a>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <div class="contact-item contact-card-custom p-4 rounded-3 h-100" style="background: #0a0a0a;">
+                                    <div class="mb-3"><i class="fa-solid fa-envelope fa-3x" style="color: #ffffff;"></i></div>
+                                    <h5 class="text-white fw-bold mb-2">EMAIL</h5>
+                                    <a href="mailto:adriantiktaaditya@gmail.com" target="_blank" class="text-neon text-decoration-none small">
+                                        adriantiktaaditya@gmail.com →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3">
+                            <h4 class="text-white fw-bold mb-3" style="font-family: 'Exo 2', sans-serif;">Build with passion and purpose</h4>
+                            <p class="text-secondary mx-auto" style="max-width: 550px; font-size: 0.95rem;">
+                                Whether you have a project in mind or just want to chat about technology, I'm always excited to connect with fellow developers and potential collaborators.
+                            </p>
+                        </div>
+                        <hr class="border-secondary mt-5 mb-4">
+                        <p class="text-secondary small">&copy; 2026 Adrian Tikta Aditya. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const typewriterEl = document.getElementById('typewriter-text');
+        if (typewriterEl) {
+            typewriterEl.addEventListener('animationend', function(e) {
+                if (e.animationName === 'typing') {
+                    typewriterEl.style.borderRight = 'none';
+                }
+            });
+        }
+
+        const elements = document.querySelectorAll('.fade-up');
+        function handleScroll() {
+            const windowHeight = window.innerHeight;
+            elements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                const bottom = el.getBoundingClientRect().bottom;
+                if (top < windowHeight - 100 && bottom > 0) {
+                    el.classList.add('show');
+                } else {
+                    el.classList.remove('show');
+                }
+            });
+        }
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+        function setActiveLinkOnScroll() {
+            let current = "";
+            const scrollPosition = window.scrollY + 150;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                const href = link.getAttribute("href").substring(1);
+                if (href === current) {
+                    link.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", setActiveLinkOnScroll);
+        window.addEventListener("load", setActiveLinkOnScroll);
+    </script>
+</body>
+
+</html>
